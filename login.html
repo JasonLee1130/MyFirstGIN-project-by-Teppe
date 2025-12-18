@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>登录</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #6f7bf7, #7a5cf0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    width: 360px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.15);
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    background: #6f7bf7;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+}
+
+h2 {
+    text-align: center;
+    margin: 15px 0 5px;
+}
+
+.tip {
+    background: #e6f7fb;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #008c9e;
+    margin: 15px 0;
+}
+
+.input {
+    margin-bottom: 15px;
+}
+
+.input input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #6f7bf7, #7a5cf0);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.result {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+    <div class="avatar">👤</div>
+    <h2>欢迎回来</h2>
+    <p style="text-align:center;color:#888;font-size:13px">
+        请登录您的账户以继续
+    </p>
+
+    <div class="tip">
+        🎉 欢迎使用登录系统：您可以使用 demo / 123456 进行测试
+    </div>
+
+    <div class="input">
+        <input id="username" placeholder="请输入用户名或邮箱">
+    </div>
+
+    <div class="input">
+        <input id="password" type="password" placeholder="请输入密码">
+    </div>
+
+    <div class="actions">
+        <label><input type="checkbox"> 记住我</label>
+        <a href="#">忘记密码？</a>
+    </div>
+
+    <button onclick="login()">立即登录</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    fetch("http://localhost:8080/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText = data.message;
+    });
+}
+</script>
+</body>
+</html>
